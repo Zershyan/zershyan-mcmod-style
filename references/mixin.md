@@ -4,10 +4,10 @@
 
 | 目标 | 配置与打包 |
 |---|---|
-| NeoForge 1.21.1 | `JAVA_21`，不声明 refmap，由加载器处理映射转换 |
-| Forge 1.20.1 | `JAVA_17`，声明 `<modid>.refmap.json`，配置注解处理器生成映射，成品 manifest 包含 `MixinConfigs` |
+| NeoForge 1.21.1 | `JAVA_21`，不声明 refmap，由加载器处理映射转换；在 `neoforge.mods.toml` 用 `[[mixins]]` 声明配置 |
+| Forge 1.20.1 | `JAVA_17`，声明 `<modid>.refmap.json`，配置注解处理器生成映射；使用 Mixin 时成品 manifest 包含 `MixinConfigs` |
 
-Forge 使用 LegacyForge 的 `mixin.add` / `mixin.config`，不额外引入 MixinGradle。完整构建写法见 [构建与发布](build.md)；不能只配置开发运行参数而遗漏发布 jar 的清单项。
+NeoForge 在 `neoforge.mods.toml` 用 `[[mixins]]` 声明配置；Forge 使用 LegacyForge 的 `mixin.add` / `mixin.config`，并在 jar manifest 写入 `MixinConfigs`。两者都不额外引入 MixinGradle。完整构建写法见 [构建与发布](build.md)；不能只配置开发运行参数而遗漏元数据或清单项。**没有 Mixin 的项目不要写这些声明、不生成 refmap、也不保留 mixins.json**，否则加载器会去找不存在的配置。
 
 ## 插件与加载条件
 
@@ -61,4 +61,4 @@ mixin/
 - Mixin 只做精确注入、桥接或传递结果；复杂逻辑放领域实现。使用非注册事件的逻辑才归 `handler/`，不能把所有玩法代码都强行放进去。
 - 检查目标方法签名、注入点和版本映射，验证客户端与专用服务器路径。
 - 缺少可选依赖时对应 Mixin 不加载；示例 Mixin 始终过滤。
-- Forge 成品必须同时包含 Mixin 配置、非空 refmap 和 manifest 声明。
+- 使用 Mixin 的 Forge 成品必须同时包含 Mixin 配置、非空 refmap 和 manifest 声明；没有 Mixin 的项目这三项都不应出现。

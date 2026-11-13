@@ -20,7 +20,7 @@
 
 1. 替换 `io.zershyan.examplemod`、类名前缀 `ExampleMod*`（modid 过长时换用缩写，主类与包名仍用完整 modid）、`mod_id` 与资源命名空间，同时修改 Mixin 配置和引用。
 2. 填写名称、版本、作者、许可证与说明。`mod_license`、`mod_description` 必须明确；模板计算所需的 MC / 加载器 / 映射 / 版本属性也不能删除。`mod_credits`、`mod_url` 按需填写。
-3. 移除不用的注册项、演示功能与依赖；用户不需要 API 时移除模板中的 API 门面。不因模板包含某功能就让新模组依赖它。
+3. 移除不用的注册项、演示功能与依赖；用户不需要 API 时移除模板中的 API 门面，不使用 Mixin 时移除 `mixin/`、`util/mixin/`、`<modid>.mixins.json`、注解处理器、清单里的 `MixinConfigs` 与 `neoforge.mods.toml` 的 `[[mixins]]` 块。不因模板包含某功能就让新模组依赖它。
 4. 重新生成资源并核对命名空间、资源引用和元数据；占位贴图生成器仅用于模板，不能替代正式素材。
 
 ### ForgeAttachment 取舍
@@ -43,13 +43,14 @@ Forge 模板实际使用附件演示，因此保留 forgeattachment。**需要�
 | 必需依赖字段 | `type="required"` | `mandatory=true` |
 | 自定义 ItemStack 数据 | DataComponents | NBT |
 | 普通网络消息 | CustomPacketPayload | SimpleChannel |
-| Mixin | 不声明 refmap | 生成 refmap，并写入 jar manifest |
+| Mixin 声明 | `neoforge.mods.toml` 的 `[[mixins]]` | jar manifest 的 `MixinConfigs` |
+| Mixin refmap | 不声明 | 生成并写入 jar manifest |
 
 两种元数据展开都使用 Gradle 的 `version`，不能直接用不含 MC 版本和构建号的 `mod_version`。字段须与占位符一一对应，成品中不得残留 `${...}`。
 
 ### Forge Mixin 打包
 
-LegacyForge 自带 Mixin 集成，不另加 MixinGradle。除 [Mixin 配置](mixin.md) 外，构建脚本必须包含：
+**仅在实际使用 Mixin 时**：LegacyForge 自带 Mixin 集成，不另加 MixinGradle。没有 Mixin 的项目不要写 `MixinConfigs`、不要生成 refmap，也不要保留 `mixins.json` 与注解处理器，否则加载器会去找不存在的配置。使用 Mixin 时，除 [Mixin 配置](mixin.md) 外，构建脚本必须包含：
 
 ```groovy
 legacyForge {
@@ -68,7 +69,7 @@ tasks.named('jar', Jar).configure {
 }
 ```
 
-版本随目标环境核实；此处处理器版本对应现有 Forge 模板。不能只验证开发运行时的 `--mixin.config`，还要检查最终 jar 内的 manifest、配置文件与非空 SRG refmap。
+版本随目标环境核实；此处处理器版本对应现有 Forge 模板。使用 Mixin 时不能只验证开发运行时的 `--mixin.config`，还要检查最终 jar 内的 manifest、配置文件与非空 SRG refmap。
 
 ## 依赖声明
 

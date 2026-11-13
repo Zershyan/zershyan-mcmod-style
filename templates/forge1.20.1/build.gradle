@@ -154,6 +154,7 @@ tasks.named('processResources', ProcessResources).configure {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
+// 仅在项目使用 Mixin 时保留；无 Mixin 时删除本项、注解处理器与 mixins.json
 tasks.named('jar', Jar).configure {
     manifest.attributes('MixinConfigs': "${mod_id}.mixins.json")
 }
