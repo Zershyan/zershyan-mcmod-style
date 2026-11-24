@@ -18,10 +18,10 @@ public class <ModId> {
         IEventBus neoEventBus = NeoForge.EVENT_BUS;
 
         <ModId>Items.doRegister(modEventBus);
-        <ModId>Sounds.doRegister(modEventBus);
         <ModId>Packets.doRegister(modEventBus);
-        <ModId>Configs.doRegister(modContainer);
+        <ModId>Sounds.doRegister(modEventBus);
         <ModId>Commands.doRegister(neoEventBus);
+        <ModId>Configs.doRegister(modContainer);
 
         if (dist.isClient()) {
             <ModId>Overlays.doRegister(modEventBus);
@@ -49,6 +49,7 @@ public class <ModId> {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         IEventBus forgeBus = MinecraftForge.EVENT_BUS;
 
+        <ModId>Configs.doRegister();
         <ModId>Items.doRegister(modBus);
         <ModId>Commands.doRegister(forgeBus, modBus);
 
@@ -63,7 +64,8 @@ public class <ModId> {
 ## 主类职责
 
 - 主类**只编排** `doRegister(...)` 调用与启动上下文，不直接写底层注册细节（不出现散落的 `addListener(...)`、`registerConfig(...)`、`DeferredRegister.register(...)`）。
-- 构造器内先取 `IEventBus modEventBus` 与 `NeoForge.EVENT_BUS`（Forge 为 `MinecraftForge.EVENT_BUS`），再依次调用各注册入口。
+- 构造器开头先把总线收进局部变量：NeoForge 写 `IEventBus neoEventBus = NeoForge.EVENT_BUS;`，Forge 写 `IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();` 与 `IEventBus forgeBus = MinecraftForge.EVENT_BUS;`；后续注册只传局部变量，不重复写加载器常量。
+- 注册调用按**整行字符串长度升序**排列，长度相同按类名字母序，组内不留空行；兼容工厂行长最长，自然落在末尾。阶梯式排版便于扫读，也避免漏看短行。
 - 客户端专属注册必须在 `dist.isClient()`（或 `DistExecutor.unsafeRunWhenOn`）内部，避免专用服务器链接客户端类。
 
 ## 主类固定成员
@@ -84,4 +86,5 @@ public static ResourceLocation id(String path) {
 - 客户端注册是否都在分端判断内？
 - 通用代码是否静态引用了客户端专属类？
 - 每个注册领域是否都通过唯一的 `doRegister(...)` 入口？主类是否混入了底层注册调用？
+- 注册调用是否按行长升序排列，总线是否都走构造器开头的局部变量？
 - 事件总线是否挂对了（mod 总线 vs forge 总线）？

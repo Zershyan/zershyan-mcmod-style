@@ -21,20 +21,19 @@ public class ExampleMod {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         IEventBus forgeBus = MinecraftForge.EVENT_BUS;
 
-        ExampleModSounds.doRegister(modBus);
+        ExampleModConfigs.doRegister();
+        ExampleModPackets.doRegister();
         ExampleModItems.doRegister(modBus);
         ExampleModBlocks.doRegister(modBus);
-        ExampleModBlockEntityTypes.doRegister(modBus);
+        ExampleModSounds.doRegister(modBus);
         ExampleModEntities.doRegister(modBus);
         ExampleModAttributes.doRegister(modBus);
-        ExampleModCreativeTab.doRegister(modBus);
-        ExampleModAttachments.doRegister(modBus);
         ExampleModRegistries.doRegister(modBus);
+        ExampleModAttachments.doRegister(modBus);
+        ExampleModCreativeTab.doRegister(modBus);
+        ExampleModBlockEntityTypes.doRegister(modBus);
         ExampleModCustomRegistries.doRegister(modBus);
-        ExampleModPackets.doRegister();
-        ExampleModConfigs.doRegister();
         ExampleModCommands.doRegister(forgeBus, modBus);
-
         ExampleModCompatFactory.register(forgeBus, modBus);
 
         // Forge 1.20.1 没有 Dist 构造器参数，客户端注册必须经 DistExecutor 隔离

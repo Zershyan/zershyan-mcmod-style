@@ -19,22 +19,20 @@ public class ExampleMod {
     public ExampleMod(IEventBus modEventBus, Dist dist, ModContainer modContainer) {
         IEventBus neoEventBus = NeoForge.EVENT_BUS;
 
-        ExampleModSounds.doRegister(modEventBus);
         ExampleModItems.doRegister(modEventBus);
         ExampleModBlocks.doRegister(modEventBus);
-        ExampleModBlockEntityTypes.doRegister(modEventBus);
+        ExampleModSounds.doRegister(modEventBus);
+        ExampleModPackets.doRegister(modEventBus);
+        ExampleModCommands.doRegister(neoEventBus);
+        ExampleModConfigs.doRegister(modContainer);
         ExampleModEntities.doRegister(modEventBus);
         ExampleModAttributes.doRegister(modEventBus);
+        ExampleModRegistries.doRegister(modEventBus);
+        ExampleModAttachments.doRegister(modEventBus);
         ExampleModCreativeTab.doRegister(modEventBus);
         ExampleModDataComponents.doRegister(modEventBus);
-        ExampleModAttachments.doRegister(modEventBus);
-        ExampleModRegistries.doRegister(modEventBus);
+        ExampleModBlockEntityTypes.doRegister(modEventBus);
         ExampleModCustomRegistries.doRegister(modEventBus);
-        ExampleModPackets.doRegister(modEventBus);
-        ExampleModConfigs.doRegister(modContainer);
-        ExampleModCommands.doRegister(neoEventBus);
-
-        //compat
         ExampleModCompatFactory.register(neoEventBus, modEventBus);
 
         if (dist.isClient()) {
