@@ -6,11 +6,12 @@
 
 - 用户未指定新模组的 MC 版本时，先询问；是否需要 `api/` 包也须明确。
 - 按目标版本选择加载器、Java、Gradle 和映射。已有工程以实际配置为准，不为整理规范顺带升级。
+- **1.20.1 开发环境固定 Forge 47.3.4**：`forge_version=47.3.4` 用于构建；`mods.toml` 的依赖范围仍写 `[47,)`，不要写成精确版本。
 - 新建项目时查询官方发布源中适用的最新 ModDevGradle 版本，再固定具体版本；模板中的插件版本是已保存的基线，不等于永远最新。
 
 | MC | 加载器与 Java | 工程入口 |
 |---|---|---|
-| 1.20.1 | Forge 47.x、Java 17 | [Forge 构建脚本](../templates/forge1.20.1/build.gradle)、[属性](../templates/forge1.20.1/gradle.properties) |
+| 1.20.1 | Forge 47.3.4（开发环境）、Java 17 | [Forge 构建脚本](../templates/forge1.20.1/build.gradle)、[属性](../templates/forge1.20.1/gradle.properties) |
 | 1.21.1 | NeoForge 21.1.x、Java 21 | [NeoForge 构建脚本](../templates/neoforge1.21.1/build.gradle)、[属性](../templates/neoforge1.21.1/gradle.properties) |
 | 26.1.2 或其他版本 | 核对对应仓库与目标版本工具链 | 暂无专用模板；规范约定仍适用，构造器、元数据与 API 按目标版本核实 |
 

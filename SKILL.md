@@ -39,7 +39,7 @@ description: 为 Zershyan 的 Minecraft 模组工程提供包结构、注册入�
 
 | 目标 | 模板 | 技术基线 |
 |---|---|---|
-| Forge 1.20.1 | `templates/forge1.20.1/` | Java 17、LegacyForge、SimpleChannel、NBT |
+| Forge 1.20.1 | `templates/forge1.20.1/` | Forge 47.3.4（开发环境）、Java 17、LegacyForge、SimpleChannel、NBT |
 | NeoForge 1.21.1 | `templates/neoforge1.21.1/` | Java 21、ModDevGradle、CustomPacketPayload |
 
 模板的 modid 为 `examplemod`，用来演示常见结构，不是新模组的必选功能清单。复制后替换标识并裁剪不用的代码；Forge 模板含附件演示，需要玩家持久化数据时保留并按 [ForgeAttachment](references/forgeattachment.md) 探测版本，不需要再连同依赖配置一起裁剪。其他 MC 版本没有对应模板，但上述约定仍适用，只按目标版本核实注册入口、元数据与加载器 API。创建步骤见 [构建与发布](references/build.md)。
